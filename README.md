@@ -13,6 +13,11 @@ On a matched rerun of the 50 longest hybrid inputs that had previously
 completed on one RTX A5000 (937–964 amino acids), all one-GPU and two-GPU jobs
 completed successfully with the same seed and sampling settings.
 
+The two-GPU path was also tested on three full-length hybrid inputs that had
+previously failed in the stock one-GPU queue from A5000 memory pressure. All
+three completed and wrote both CIF and Chai score outputs: Q13523 (1,007 aa),
+Q9HCE1 (1,003 aa), and Q08379 (1,002 aa).
+
 | Measure | Result |
 | --- | ---: |
 | ipTM Pearson correlation | 0.99987 |
@@ -28,7 +33,6 @@ the plot and the per-input table.
 
 ## Important limitations
 
-- Validation is currently strongest for proteins that already fit on one GPU.
 - The current memory-optimized path supports one trunk recycle.
 - The long-input pathway is still experimental: its internal pair-representation
   parity needs tighter testing before structures from one-GPU-failing inputs are

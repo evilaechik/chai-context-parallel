@@ -9,7 +9,7 @@ only the trunk is replaced during inference.
 
 This is an experimental research prototype, not an official Chai release.
 
-On a matched rerun of the 50 longest hybrid inputs that had previously
+On a matched rerun of the 100 longest hybrid inputs that had previously
 completed on one RTX A5000 (937–964 amino acids), all one-GPU and two-GPU jobs
 completed successfully with the same seed and sampling settings.
 

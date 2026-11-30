@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Chai model exports and inference outputs are not redistributed here.
+*.pt
+*.cif
+outputs/
+dump/
+

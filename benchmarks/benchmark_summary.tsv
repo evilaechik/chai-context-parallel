@@ -1,0 +1,11 @@
+metric	value
+selected proteins	50
+matched completed	50
+length range aa	937–964
+Pearson ipTM	0.99987
+mean ipTM difference	-0.000259
+max absolute ipTM difference	0.003664
+median one-GPU seconds	65.0
+median two-GPU seconds	55.0
+median wall-time ratio	0.835
+median total GPU-time ratio	1.669

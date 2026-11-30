@@ -1,0 +1,12 @@
+This repository is an experimental integration that calls Chai-1 through the
+public chai_lab Python package. It does not include Chai model weights, Chai
+model exports, user inputs, or predicted structures.
+
+Chai-1 and chai_lab are developed by Chai Discovery. Their source repository
+is licensed under Apache License 2.0:
+https://github.com/chaidiscovery/chai-lab
+
+The context-parallel implementation in this repository is a separate,
+experimental reconstruction and is not affiliated with or endorsed by Chai
+Discovery.
+

@@ -9,7 +9,7 @@ only the trunk is replaced during inference.
 
 This is an experimental research prototype, not an official Chai release.
 
-On a matched rerun of the 100 longest hybrid inputs that had previously
+On a matched rerun of the 50 longest hybrid inputs that had previously
 completed on one RTX A5000 (937–964 amino acids), all one-GPU and two-GPU jobs
 completed successfully with the same seed and sampling settings.
 
@@ -30,6 +30,35 @@ Q9HCE1 (1,003 aa), and Q08379 (1,002 aa).
 The two-GPU route improved elapsed time for this panel, while consuming more
 aggregate GPU time. Full results are in [`benchmarks/`](benchmarks/), including
 the plot and the per-input table.
+
+### Chai-recommended-settings benchmark
+
+We also attempted 100 random, previously one-GPU-completable full-length
+hybrid inputs using Chai's standard inference settings: three trunk recycles,
+200 diffusion steps, and five diffusion samples with a fixed seed. The
+two-GPU context-parallel path completed all 100. Stock one-GPU Chai completed
+58 and exhausted the memory of an RTX A5000 for the remaining 42. The complete
+attempt ledger is retained in `benchmarks/recommended_defaults_100_attempts.csv`.
+
+For a compact score-comparison panel, we selected a fixed random subset of 50
+of the 58 matched outputs (selection seed 20261201). This is not a replacement
+for the complete ledger: it simply gives the recommended-settings benchmark the
+same 50-pair reporting size as the original fast benchmark.
+
+| Measure, recommended Chai settings | Result |
+| --- | ---: |
+| Stock / two-GPU completions | 58 / 100 |
+| Reported matched subset | 50 |
+| ipTM Pearson correlation | 0.99961 |
+| Mean two-GPU minus one-GPU ipTM | -0.000619 |
+| Maximum absolute ipTM difference | 0.015992 |
+| Median one-GPU wall time | 310.5 s |
+| Median two-GPU wall time | 168.0 s |
+| Median total GPU-time ratio | 1.09x |
+
+The selected 50-pair table and summary are in
+`benchmarks/recommended_defaults_50_per_input.csv` and
+`benchmarks/recommended_defaults_summary.tsv`.
 
 ## Important limitations
 

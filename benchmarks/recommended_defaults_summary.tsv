@@ -1,0 +1,14 @@
+metric	value
+attempted proteins	100
+stock completed	58
+two-GPU completed	100
+matched available	58
+reported matched subset	50
+Chai settings	3 recycles; 200 diffusion steps; 5 samples; seed 20261107
+Pearson ipTM	0.99961
+mean ipTM difference	-0.000619
+max absolute ipTM difference	0.015992
+median one-GPU seconds	310.5
+median two-GPU seconds	168.0
+median wall-time ratio	0.544
+median total GPU-time ratio	1.088

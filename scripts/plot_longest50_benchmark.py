@@ -54,10 +54,10 @@ def main() -> None:
     )
 
     ax = axes[2]
-    ax.scatter(df["protein_length_aa"], df["two_gpu_gpu_seconds"] / 3600, c=colors, s=45, edgecolor="white", linewidth=0.45)
+    ax.scatter(df["protein_length_aa"], df["gpu_time_ratio"], c=colors, s=55, edgecolor="white", linewidth=0.6)
     ax.axhline(1, ls="--", color="#64748B", lw=1.3)
-    ax.set(xlabel="Protein length (aa)", ylabel="Two-GPU GPU-hours / one-GPU GPU-hours", title="Total compute used")
-    ax.set_ylim(0.96, max((df["two_gpu_gpu_seconds"] / 3600).max() + .03, 1.75))
+    ax.set(xlabel="Protein length (aa)", ylabel="Two-GPU / one-GPU GPU-time ratio", title="Total compute used")
+    ax.set_ylim(0.96, max(df["gpu_time_ratio"].max() + .03, 1.75))
     fig.savefig(OUT, dpi=240, bbox_inches="tight")
 
 

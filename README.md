@@ -9,9 +9,10 @@ only the trunk is replaced during inference.
 
 This is an experimental research prototype, not an official Chai release.
 
-On a matched rerun of the 50 longest hybrid inputs that had previously
-completed on one RTX A5000 (937–964 amino acids), all one-GPU and two-GPU jobs
-completed successfully with the same seed and sampling settings.
+The fast parity benchmark contains 100 matched hybrid inputs: 50 of the
+longest previously one-GPU-completable inputs (937–964 amino acids) and 50
+random inputs. All one-GPU and two-GPU jobs completed successfully with the
+same seed and 1× recycle, 1× diffusion-step, 1× diffusion-sample settings.
 
 The two-GPU path was also tested on three full-length hybrid inputs that had
 previously failed in the stock one-GPU queue from A5000 memory pressure. All
@@ -20,16 +21,17 @@ Q9HCE1 (1,003 aa), and Q08379 (1,002 aa).
 
 | Measure | Result |
 | --- | ---: |
-| ipTM Pearson correlation | 0.99987 |
-| Mean two-GPU minus one-GPU ipTM | -0.000259 |
-| Maximum absolute ipTM difference | 0.003664 |
-| Median one-GPU wall time | 65 s |
-| Median two-GPU wall time | 55 s |
-| Median total GPU-time ratio | 1.67x |
+| Matched predictions | 100 / 100 |
+| ipTM Pearson correlation | 0.99980 |
+| Mean two-GPU minus one-GPU ipTM | -0.000144 |
+| Maximum absolute ipTM difference | 0.011437 |
+| Median one-GPU wall time | 52.0 s |
+| Median two-GPU wall time | 41.5 s |
+| Median total GPU-time ratio | 1.59x |
 
 The two-GPU route improved elapsed time for this panel, while consuming more
 aggregate GPU time. Full results are in [`benchmarks/`](benchmarks/), including
-the plot and the per-input table.
+the combined 100-pair table and the longest/random component tables.
 
 ### Chai-recommended-settings benchmark
 

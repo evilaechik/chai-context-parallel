@@ -1,0 +1,11 @@
+metric	value
+matched predictions	100 / 100
+composition	50 longest inputs + 50 random inputs
+Chai settings	1 trunk recycle; 1 diffusion step; 1 diffusion sample
+ipTM Pearson correlation	0.99980
+mean ipTM difference	-0.000144
+max absolute ipTM difference	0.011437
+median one-GPU seconds	52.0
+median two-GPU seconds	41.5
+median wall-time ratio	0.794
+median total GPU-time ratio	1.587

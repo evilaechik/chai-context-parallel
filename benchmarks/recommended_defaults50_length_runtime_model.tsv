@@ -1,0 +1,12 @@
+metric	value
+Panel	50 matched hybrid inputs; 3 recycles, 200 steps, 5 samples
+One-GPU seconds model	79.037 + 0.594056 × length aa
+One-GPU time model R²	0.772
+Two-GPU wall seconds model	-3.306 + 0.488839 × length aa
+Two-GPU wall-time model R²	0.892
+Two-GPU total GPU-seconds model	-6.612 + 0.977677 × length aa
+Two-GPU total GPU-time model R²	0.892
+GPU-time ratio model	0.942 + 0.0006602 × length aa
+GPU-time ratio model R²	0.184
+Exploratory fitted break-even length aa	223
+Interpretation	Total GPU-seconds are estimated as two-GPU wall time × 2; use the ratio trend descriptively, not as a scheduling rule.

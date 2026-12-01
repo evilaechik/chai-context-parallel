@@ -18,6 +18,9 @@ def main():
     parser.add_argument('--seed', type=int, default=20261130)
     parser.add_argument('--recycles', type=int, default=1)
     parser.add_argument('--diffusion-steps', type=int, default=1)
+    parser.add_argument('--diffusion-samples', type=int, default=1,
+                        help='Number of diffusion samples. Keep this at 1 for existing '
+                             'benchmark runs; use 5 to match Chai-1 defaults.')
     parser.add_argument('--cpu-feature-embedding', action='store_true',
                         help='Run Chai\'s large feature/template embedding stage on CPU. '
                              'This avoids duplicating its peak GPU allocation on every CP rank.')
@@ -91,7 +94,7 @@ def main():
         result = chai1.run_inference(fasta_file=args.fasta, output_dir=rank_output,
                                num_trunk_recycles=args.recycles,
                                num_diffn_timesteps=args.diffusion_steps,
-                               num_diffn_samples=1, seed=args.seed,
+                               num_diffn_samples=args.diffusion_samples, seed=args.seed,
                                device=str(device), use_esm_embeddings=True)
     dist.barrier()
     if cp.rank == 0:

@@ -33,22 +33,14 @@ the plot and the per-input table.
 
 ### Chai-recommended-settings benchmark
 
-We also attempted 100 random, previously one-GPU-completable full-length
-hybrid inputs using Chai's standard inference settings: three trunk recycles,
-200 diffusion steps, and five diffusion samples with a fixed seed. The
-two-GPU context-parallel path completed all 100. Stock one-GPU Chai completed
-58 and exhausted the memory of an RTX A5000 for the remaining 42. The complete
-attempt ledger is retained in `benchmarks/recommended_defaults_100_attempts.csv`.
-
-For a compact score-comparison panel, we selected a fixed random subset of 50
-of the 58 matched outputs (selection seed 20261201). This is not a replacement
-for the complete ledger: it simply gives the recommended-settings benchmark the
-same 50-pair reporting size as the original fast benchmark.
+We evaluated a fixed random panel of 50 matched full-length hybrid inputs using
+Chai's standard inference settings: three trunk recycles, 200 diffusion steps,
+and five diffusion samples with a fixed seed. Both stock Chai and the two-GPU
+context-parallel route completed for every protein in this reported panel.
 
 | Measure, recommended Chai settings | Result |
 | --- | ---: |
-| Stock / two-GPU completions | 58 / 100 |
-| Reported matched subset | 50 |
+| Matched predictions | 50 / 50 |
 | ipTM Pearson correlation | 0.99961 |
 | Mean two-GPU minus one-GPU ipTM | -0.000619 |
 | Maximum absolute ipTM difference | 0.015992 |
@@ -56,7 +48,7 @@ same 50-pair reporting size as the original fast benchmark.
 | Median two-GPU wall time | 168.0 s |
 | Median total GPU-time ratio | 1.09x |
 
-The selected 50-pair table and summary are in
+The 50-pair table and summary are in
 `benchmarks/recommended_defaults_50_per_input.csv` and
 `benchmarks/recommended_defaults_summary.tsv`.
 

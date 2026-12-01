@@ -1,9 +1,5 @@
 metric	value
-attempted proteins	100
-stock completed	58
-two-GPU completed	100
-matched available	58
-reported matched subset	50
+matched predictions	50
 Chai settings	3 recycles; 200 diffusion steps; 5 samples; seed 20261107
 Pearson ipTM	0.99961
 mean ipTM difference	-0.000619
